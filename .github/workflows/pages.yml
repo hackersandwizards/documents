@@ -4,12 +4,13 @@ name: Pages
 on:
   push:
     branches: [main]
+    paths-ignore: [".claude/**", ".agents/**", ".codex/**", ".pi/**", "AGENTS.md"]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   pages:
-    uses: hackersandwizards/scaffolding/.github/workflows/pages.yml@3bd04ebf32b08686328b3dcd6a4d4d284f75b5ce # v5.50.1
+    uses: hackersandwizards/scaffolding/.github/workflows/pages.yml@227b77330fe88fb7bb73d812fe386b91fea5cb66 # v5.51.0
     permissions:
       contents: read
       pages: write
