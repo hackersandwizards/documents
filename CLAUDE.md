@@ -138,7 +138,7 @@ A consumer reaches the engine through `exports` (`./tokens.css`, `./document.css
 path is internal. `scaffolding.styles` in `package.json` lists `document.css` and `handout.css`, the
 stylesheets a consumer loads beside the components, which scaffolding's `check-coupling` then lets
 through. Renaming a command, changing its arguments or moving an exported file breaks
-consumers: the release commit names it and every consumer follows in the same pass. Astro, Vite, brand,
+consumers: the release commit names it. Astro, Vite, brand,
 testimonials (whose marks a page names by package path) and scaffolding (its `./chrome`, which
 `render-pdf.ts` imports at run time, so a consumer installs it beside its runtime dependencies) are
 peer dependencies, brand from v2.17.0 (the imprint DocHeader, the certificate, the samples and the
@@ -187,7 +187,7 @@ installed, the tint panels' teal line on paper, and the readout's corner lockup,
    release, comes too late (a client name reached history that way in v0.1.14). Then commit and
    push; once the push has landed, tag `v<version>` and push the tag: a tag pushed with a rejected
    `main` points at a commit `main` never holds.
-2. In each consumer (os, trainer-hub), raise the tag in `package.json`, `bun install`, run its gate.
+2. After the tag, run `bun run raise-all`: it raises every consumer checkout on the machine, and an agent opens only a consumer it reports red. A change of devDependencies alone ships nothing and is no release.
    A changed component changes rendered PDFs: render a real document of each changed type before
    and after and compare the pages.
 
