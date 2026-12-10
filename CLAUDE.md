@@ -9,7 +9,7 @@ and keep what fills a document: the props, the Markdown reading, the callers.
 This repo is public on GitHub (`github.com/hackersandwizards/documents`), its history included.
 Consumers install it as a Git dependency pinned to a tag,
 `git+https://github.com/hackersandwizards/documents.git#v<version>`, which needs no GitHub access.
-`"private": true` stays: nothing is ever published to a registry. A release is a tag `v<version>`
+`"private": true` stays: nothing is ever published to a registry. A release is a lightweight tag `v<version>` (`git tag`, never `-a`)
 matching `package.json`. Nothing here writes into another repo.
 
 **Anyone can read this whole repo, its history included.** Nothing goes in that may not be public:
