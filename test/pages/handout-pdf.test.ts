@@ -212,14 +212,8 @@ test(
   "a chapter's opening page is measured with its late image in place",
   async () => {
     const image = join(dir, "tall.png");
-    execFileSync("sips", [
-      "-z",
-      "2400",
-      "600",
-      Bun.resolveSync("@hackersandwizards/brand/logos/lockup.png", ROOT),
-      "--out",
-      image,
-    ]);
+    const logo = Bun.resolveSync("@hackersandwizards/brand/logos/lockup.png", ROOT);
+    await new Bun.Image(logo).resize(600, 2400).write(image);
     // Its own process: probePage blocks this one while Chrome loads the page.
     const server = Bun.spawn(
       [
