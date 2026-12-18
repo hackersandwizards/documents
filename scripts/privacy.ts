@@ -120,6 +120,21 @@ function scanned(root: string): string[] {
 const withoutDataUris = (text: string) =>
   text.replace(/data:[\w/+.-]+;base64,[A-Za-z0-9+/=]+/g, "data:");
 
+// Astro's scope hashes can start with EUR and a digit. Skip the generated attribute names in
+// opening tags and style selectors, keeping quoted values and page text available to the scan.
+const withoutAstroScopes = (html: string) =>
+  html.replace(
+    /(<style\b[^>]*>[\s\S]*?<\/style\s*>)|<[a-z][\w:-]*(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi,
+    (markup, style) =>
+      style
+        ? markup.replace(/"[^"]*"|'[^']*'|\[data-astro-cid-[a-z2-7]{8}\]/g, (token) =>
+            token.startsWith("[") ? "[data-astro-cid]" : token,
+          )
+        : markup.replace(/"[^"]*"|'[^']*'|\sdata-astro-cid-[a-z2-7]{8}(?=[\s/>])/g, (token) =>
+            token.startsWith('"') || token.startsWith("'") ? token : token[0] + "data-astro-cid",
+          ),
+  );
+
 /** The text rules, and each deny term, over every scanned file under `root`: a term in a file's
  *  path at line 0, in its text at the line the term starts on. */
 export function scanText(root: string, deny: string[] = []): Finding[] {
@@ -138,7 +153,8 @@ export function scanText(root: string, deny: string[] = []): Finding[] {
     // Treat a NUL byte as a sign of binary content to avoid matching private-data patterns against binary files.
     if (bytes.includes(0)) continue;
     const text = withoutDataUris(bytes.toString("utf8"));
-    text.split("\n").forEach((line, i) => {
+    const ruleText = path.endsWith(".html") ? withoutAstroScopes(text) : text;
+    ruleText.split("\n").forEach((line, i) => {
       for (const rule of RULES)
         for (const [match] of line.matchAll(rule.pattern))
           if (!rule.allowed?.(match)) findings.push({ file: path, line: i + 1, what: rule.what });

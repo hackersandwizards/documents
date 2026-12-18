@@ -230,6 +230,27 @@ test("an installed package scans ordinary folders and text while ignoring binary
   ]);
 });
 
+test("Astro scope names are exempt in markup while euro figures and deny terms still hit", () => {
+  const dir = mkdtempSync(join(planted, "astro-scope-"));
+  const scope = "data-astro-cid-" + "eur" + "7fw4c";
+  writeFileSync(
+    join(dir, "page.html"),
+    [
+      `<style>.signer[${scope}]{}</style>`,
+      `<p ${scope}>X.XXX €</p>`,
+      `<p ${scope} title="4.200 ${"€"}">X.XXX €</p>`,
+      "<p>" + "EUR" + "7</p>",
+    ].join("\n"),
+  );
+
+  expect(scanText(dir).map(({ line }) => line)).toEqual([3, 4]);
+  expect(
+    scanText(dir, ["eur" + "7fw4c"])
+      .filter(({ what }) => what.includes("on the deny list"))
+      .map(({ line }) => line),
+  ).toEqual([1, 2, 3]);
+});
+
 test("deny term findings follow document order and treat punctuation as literal", () => {
   const dir = mkdtempSync(join(planted, "terms-"));
   writeFileSync(join(dir, "notes.md"), "abc-guide\nABC-guide\nABC\nOne.Go\nOneXGo\nOneGo");
