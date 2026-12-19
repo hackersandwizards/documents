@@ -100,9 +100,7 @@ What each file and folder of the engine holds. The import rule and the privacy l
 A consumer reaches the engine through `exports` (`./tokens.css`, `./document.css`, `./onepager.css`,
 `./handout.css`, `./components/*`, `./compose`, `./compose-document`, `./render-pdf`,
 `./document-css`, `./font-faces`, `./assert-brand-fonts`, `./inline-images`, `./render-handout-pdf`, `./onepager`,
-`./survey-readout`, `./handout`) and the `documents-compose`, `documents-privacy` and
-`documents-styles` commands, run as `bun run <command>`. Every other
-path is internal. `scaffolding.styles` in `package.json` lists `document.css` and `handout.css`, the
+`./survey-readout`, `./handout`) and the commands `CLAUDE.md` names. `scaffolding.styles` in `package.json` lists `document.css` and `handout.css`, the
 stylesheets a consumer loads beside the components, which scaffolding's `check-coupling` then lets
 through. Renaming a command, changing its arguments or moving an exported file breaks
 consumers: the release commit names it. Astro, Vite, brand,
