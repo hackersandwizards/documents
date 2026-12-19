@@ -17,9 +17,7 @@ What each file and folder of the engine holds. The import rule and the privacy l
 - `components/`: one component per document type or building block; a type composes only
   components, and every type but the certificate, which draws its own strip, starts with `DocHeader`. `DocAgreement` is every agreement signed by
   hand (contract, NDA, framework agreement, order confirmation) in its contract or letter form; a
-  proposal the client signs takes `DocProposal`'s `signatures`. A component imports only this
-  repo's files and the brand package's exported files (`@hackersandwizards/brand/logos/...`), never
-  an app path. `DocElements` maps the brand's elements over what it wraps, so a component a
+  proposal the client signs takes `DocProposal`'s `signatures`. `DocElements` maps the brand's elements over what it wraps, so a component a
   consumer renders in its own Astro route (the hub's handout, through `DocHandout`) matches a composed page.
   A component whose script lays the page out after load pushes that work's promise onto
   the array `window.hwLayout`. `renderPdf` waits for those promises before printing.

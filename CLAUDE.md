@@ -33,7 +33,8 @@ decision or item ids, pointers to review notes and names go to the commit messag
 
 The catalog can import components and scripts, and components can import scripts. Oxlint rejects
 imports from `components/` or `catalog/` in `scripts/**`, including imports through the
-package's own component exports.
+package's own component exports. A component imports only this repo's files and the brand
+package's exported files (`@hackersandwizards/brand/logos/...`), never an app path.
 
 A consumer reaches the engine through `exports` in `package.json` and the `documents-compose`,
 `documents-privacy` and `documents-styles` commands, run as `bun run <command>`. Every other path
