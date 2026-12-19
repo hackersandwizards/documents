@@ -106,7 +106,7 @@ total.
 
 | a, today                                | b and d                                        | c                                               |
 | --------------------------------------- | ---------------------------------------------- | ----------------------------------------------- |
-| ![a](2026-11-11-list-space/a-today.png) | ![b and d](2026-11-11-list-space/b-d-cell.png) | ![c](2026-11-11-list-space/c-between-items.png) |
+| ![a](2026-11-11-list-space/a-today.jpg) | ![b and d](2026-11-11-list-space/b-d-cell.jpg) | ![c](2026-11-11-list-space/c-between-items.jpg) |
 
 A variant that might beat a has not been built: it would close the gap under a list only where
 another body row follows, not a total. The sample has a single row, so it shows the total case

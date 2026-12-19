@@ -25,11 +25,11 @@ the padding back fails. brand-markers still reads every marker within 0.25 px.
 
 Before:
 
-![The row before](2026-11-11-timesheet-list-baseline/before.png)
+![The row before](2026-11-11-timesheet-list-baseline/before.jpg)
 
 After:
 
-![The row after](2026-11-11-timesheet-list-baseline/after.png)
+![The row after](2026-11-11-timesheet-list-baseline/after.jpg)
 
 ## Left open
 
