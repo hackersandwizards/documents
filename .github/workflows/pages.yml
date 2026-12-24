@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   pages:
-    uses: hackersandwizards/scaffolding/.github/workflows/pages.yml@c264066a5be4aebab0ee4466b79d0191e8846362 # v5.60.2
+    uses: hackersandwizards/scaffolding/.github/workflows/pages.yml@da28458f299b4d0127a58e3f8aa419f676a27f6d # v5.60.4
     permissions:
       contents: read
       pages: write
