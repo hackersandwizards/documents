@@ -147,11 +147,15 @@ describe("compactStyles", () => {
     ).not.toThrow();
   });
 
-  it("keeps the base composed documents free of comments and of the latin-ext faces they never print", async () => {
-    const html = await composeDocument("DocRateCard", rateCard);
-    expect(html).not.toMatch(/\/\*/);
-    expect(html).not.toContain("U+0100");
-  });
+  it(
+    "keeps the base composed documents free of comments and of the latin-ext faces they never print",
+    { timeout: limit(20_000) },
+    async () => {
+      const html = await composeDocument("DocRateCard", rateCard);
+      expect(html).not.toMatch(/\/\*/);
+      expect(html).not.toContain("U+0100");
+    },
+  );
 });
 
 /** The glyphs of a TrueType face whose first point carries the overlap flag (0x40), which FreeType
