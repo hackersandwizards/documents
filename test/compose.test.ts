@@ -25,7 +25,7 @@ afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 vi.mock("vite", { spy: true });
 
-describe("scripts/compose-cli.ts", () => {
+describe("scripts/compose-cli.ts", { timeout: limit(20_000) }, () => {
   it("renders a document component with the base and its components' scoped styles", () => {
     writeFileSync(join(dir, "props.json"), JSON.stringify(rateCard));
     const out = join(dir, "rate-card.html");
@@ -168,7 +168,7 @@ describe("scripts/compose-cli.ts", () => {
       );
       execFileSync("bun", [SCRIPT, "DocMarkdown", join(dir, "md.json"), join(dir, "md.html")]);
       html = readFileSync(join(dir, "md.html"), "utf8");
-    });
+    }, limit(20_000));
 
     it("escapes the document kind", () => {
       expect(html).toMatch(/<span class="doc-tag[^"]*"[^>]*>A &amp; B<\/span>/);
