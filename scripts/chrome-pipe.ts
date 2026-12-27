@@ -50,11 +50,22 @@ export class ChromePipe {
         resolve();
       });
     });
-    // A write after exit fails with EPIPE, but exit already rejects the calls.
-    const onPipeError = (error: Error) => {
-      if ("code" in error && error.code === "EPIPE") return;
+    let pipeClose: ReturnType<typeof setTimeout> | undefined;
+    const failPipe = (error: Error) => {
+      if (this.failure) return;
       this.fail(error);
       hung?.();
+    };
+    const onPipeError = (error: Error) => {
+      if (this.failure) return;
+      // Pipe teardown can arrive before exit. Give exit a chance to reject the calls,
+      // but fail the pipe if Chrome stays alive without it.
+      if ("code" in error && (error.code === "EPIPE" || error.code === "ECONNRESET")) {
+        if (pipeClose === undefined) {
+          pipeClose = setTimeout(() => failPipe(error), 1000);
+          void this.exited.then(() => clearTimeout(pipeClose));
+        }
+      } else failPipe(error);
     };
     this.input?.on("error", onPipeError);
     output?.on("error", onPipeError);

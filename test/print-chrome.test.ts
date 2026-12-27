@@ -3,7 +3,7 @@ import { EventEmitter } from "node:events";
 import { PassThrough } from "node:stream";
 import { rejection } from "@hackersandwizards/scaffolding/rejection";
 import { assert, expect, test, vi } from "vitest";
-import { ChromeExitedError } from "../scripts/chrome-pipe";
+import { ChromeExitedError, ChromePipe } from "../scripts/chrome-pipe";
 import { coldPrint, keptChrome } from "../scripts/print-chrome";
 import { readProtocol } from "../scripts/process-protocol";
 
@@ -87,7 +87,43 @@ test("logs an unexpected close error before stopping a timed-out kept Chrome", a
   }
 });
 
-test("ignores EPIPE on the input, leaving the exit to reject the print", async () => {
+function resettablePipe() {
+  const input = new PassThrough();
+  const output = new PassThrough();
+  const child = Object.assign(new EventEmitter(), { stdio: [null, null, null, input, output] });
+  const hung = vi.fn();
+  const pipe = new ChromePipe(child as ChildProcess, hung);
+  const reset = Object.assign(new Error("read ECONNRESET"), { code: "ECONNRESET" });
+  return { child, input, output, pipe, hung, reset };
+}
+
+test("a pipe reset before exit lets Chrome's exit reject a pending call and settle cleanup", async () => {
+  const { child, output, pipe, hung, reset } = resettablePipe();
+  const pending = pipe.send("Target.createTarget", {}).catch((error: unknown) => error);
+  const close = pipe.closeTarget("target").catch((error: unknown) => error);
+  output.emit("error", reset);
+  child.emit("exit", 0, null);
+  expect(await pending).toBeInstanceOf(ChromeExitedError);
+  expect(await close).toBeUndefined();
+  expect(hung).not.toHaveBeenCalled();
+});
+
+test("a reset pipe on a child that does not exit rejects pending calls and stops the child", async () => {
+  vi.useFakeTimers();
+  try {
+    const { input, pipe, hung, reset } = resettablePipe();
+    const pending = pipe.send("Target.createTarget", {}).catch((error: unknown) => error);
+    input.emit("error", reset);
+    expect(hung).not.toHaveBeenCalled();
+    await vi.runAllTimersAsync();
+    expect(await pending).toBe(reset);
+    expect(hung).toHaveBeenCalledTimes(1);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+test("gives Chrome time after EPIPE on the input to exit and reject the print", async () => {
   const { input, kill } = chromeReplies({ error: targetMissing });
   const pending = keptChrome("epipe-test-chrome")
     .print(job)
