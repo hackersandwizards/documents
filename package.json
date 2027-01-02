@@ -167,7 +167,7 @@
     ]
   },
   "dependencies": {
-    "entities": "9.0.0",
+    "entities": "9.0.1",
     "subset-font": "2.10.0",
     "woff2-encoder": "2.0.0"
   },
